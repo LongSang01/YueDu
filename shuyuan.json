@@ -179,7 +179,7 @@
     "weight": 25
   },
   {
-    "bookSourceComment": "书海阁 https://book.washai.net \n【搜索】/book/bookclass.html?k=关键字。该站搜索结果只有一页，多加 &page= 会直接 404，故 searchUrl 不带 page。\n【发现】全部作品 /book/bookclass.html?page=N；分类 /book/bookclass.html?c=1~8&page=N（1玄幻奇幻 2武侠仙侠 3都市言情 4历史军事 5科幻灵异 6网游竞技 7女生频道 8次元同人）。每页 20 本，超出末页返回 404，阅读会自动停止。\n        另有排行榜 /book/book_ranking.html?type=0~3（0人气 1新书 2更新 3评论），固定 30 本且 page 参数无效，放进发现页会重复加载同一页，故未加入；需要时可在浏览器里直接看。\n【列表】统一用属性包含选择器（article[class*=Card]、p[class*=Author]、a[class*=Cat]…），搜索/分类是 classBookCard*，排行是 rankCard*，前缀随便改也能命中。\n【目录】每页 100 章，nextTocUrl 由 #indexPager 的 data-page / data-page-size / data-total 算出后续页，不依赖页码链接样式。\n【正文】取 #showReading 下全部 <p>，不含站名、广告与“最新章节”杂项；VIP 面板 #vipPanel 恒隐藏，可忽略。\n规则基于 2026-12-01 线上页面实测校准。",
+    "bookSourceComment": "书海阁 https://book.washai.net \n【搜索】/book/bookclass.html?k=关键字。该站搜索结果只有一页，多加 &page= 会直接 404，故 searchUrl 不带 page。\n【发现】全部作品 /book/bookclass.html?page=N；分类 /book/bookclass.html?c=1~8&page=N（1玄幻奇幻 2武侠仙侠 3都市言情 4历史军事 5科幻灵异 6网游竞技 7女生频道 8次元同人）。每页 20 本，超出末页返回 404，阅读会自动停止。\n        另有排行榜 /book/book_ranking.html?type=0~3（0人气 1新书 2更新 3评论），固定 30 本且 page 参数无效，放进发现页会重复加载同一页，故未加入；需要时可在浏览器里直接看。\n【列表】统一用属性包含选择器（article[class*=Card]、p[class*=Author]、a[class*=Cat]…），搜索/分类是 classBookCard*，排行是 rankCard*，前缀随便改也能命中。\n【目录】每页 100 章，nextTocUrl 由 #indexPager 的 data-page / data-page-size / data-total 算出后续页，不依赖页码链接样式。\n【正文】站点章节页是空壳，正文由接口 GET /book/queryReadPage?bookId=<书ID>&bookIndexId=<章节ID> 返回，两个 ID 从章节链接 /book/书ID/章节ID.html 解析，data.content 即纯文本正文。接口需要站点下发的 anti-bot token：先用 java.get 取一次章节页（Accept 必须含 text/html，否则不下发），从响应 cookie novel_browser_token 拿到 token，再把它同时放进 X-Browser-Token 头和 Cookie 头，并带上 X-Requested-With: XMLHttpRequest 与同站 Referer，缺任一项都会 400/403。不使用 WebView。\n规则基于 2026-12-01 线上页面实测校准。",
     "bookSourceGroup": "免费",
     "bookSourceName": "书海阁",
     "bookSourceType": 0,
@@ -202,7 +202,7 @@
       "tocUrl": "id.allIndexLink@href"
     },
     "ruleContent": {
-      "content": "<js>\nvar h = String(result);\nvar m = h.match(/id=[\"']showReading[\"'][\\s\\S]*?<\\/section>/i);\nvar box = m != null ? m[0] : h;\nvar out = [];\nvar re = /<p\\b[^>]*>([\\s\\S]*?)<\\/p>/gi, x;\nwhile ((x = re.exec(box)) !== null) {\n  var t = x[1].replace(/<br\\s*\\/?>/gi, \"\\n\").replace(/<[^>]+>/g, \"\");\n  t = t.replace(/&nbsp;/g, \" \").replace(/&lt;/g, \"<\").replace(/&gt;/g, \">\").replace(/&quot;/g, String.fromCharCode(34)).replace(/&#39;/g, String.fromCharCode(39)).replace(/&amp;/g, \"&\");\n  t = t.replace(/[\\u00a0\\u3000]/g, \" \").replace(/[ \\t]+/g, \" \").replace(/^\\s+|\\s+$/g, \"\");\n  if (t.length > 0) out.push(t);\n}\nif (out.length == 0) {\n  var one = box.replace(/<[^>]+>/g, \"\\n\").replace(/&nbsp;/g, \" \").replace(/^\\s+|\\s+$/g, \"\");\n  if (one.length > 0) out.push(one);\n}\nout.join(\"\\n\")\n</js>"
+      "content": "<js>\nvar u = String(baseUrl);\nvar m = u.match(/\\/book\\/(\\d+)\\/(\\d+)\\.html/);\nvar t = String(java.get(u, {'Accept': 'text/html'}).cookies().get('novel_browser_token'));\nvar r = java.get(String('https://book.washai.net/book/queryReadPage?bookId=' + m[1] + '&bookIndexId=' + m[2]),\n  {'Accept': '*/*', 'X-Browser-Token': t, 'Cookie': String('novel_browser_token=' + t), 'X-Requested-With': 'XMLHttpRequest', 'Referer': u});\nvar d = JSON.parse(r.body()).data || {};\nString(d.content || '')\n</js>"
     },
     "ruleExplore": {
       "bookList": "@css:article[class*=Card]",
