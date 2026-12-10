@@ -179,7 +179,7 @@
     "weight": 25
   },
   {
-    "bookSourceComment": "书海阁 https://book.washai.net \n【搜索】/book/bookclass.html?k=关键字。该站搜索结果只有一页，多加 &page= 会直接 404，故 searchUrl 不带 page。\n【发现】全部作品 /book/bookclass.html?page=N；分类 /book/bookclass.html?c=1~8&page=N（1玄幻奇幻 2武侠仙侠 3都市言情 4历史军事 5科幻灵异 6网游竞技 7女生频道 8次元同人）。每页 20 本，超出末页返回 404，阅读会自动停止。\n        另有排行榜 /book/book_ranking.html?type=0~3（0人气 1新书 2更新 3评论），固定 30 本且 page 参数无效，放进发现页会重复加载同一页，故未加入；需要时可在浏览器里直接看。\n【列表】统一用属性包含选择器（article[class*=Card]、p[class*=Author]、a[class*=Cat]…），搜索/分类是 classBookCard*，排行是 rankCard*，前缀随便改也能命中。\n【目录】每页 100 章，nextTocUrl 由 #indexPager 的 data-page / data-page-size / data-total 算出后续页，不依赖页码链接样式。\n【正文】站点章节页是空壳，正文由接口 GET /book/queryReadPage?bookId=<书ID>&bookIndexId=<章节ID> 返回，两个 ID 从章节链接 /book/书ID/章节ID.html 解析，data.content 即纯文本正文。接口需要站点下发的 anti-bot token：先用 java.get 取一次章节页（Accept 必须含 text/html，否则不下发），从响应 cookie novel_browser_token 拿到 token，再把它同时放进 X-Browser-Token 头和 Cookie 头，并带上 X-Requested-With: XMLHttpRequest 与同站 Referer，缺任一项都会 400/403。不使用 WebView。\n规则基于 2026-12-01 线上页面实测校准。",
+    "bookSourceComment": "书海阁 https://book.washai.net\n注意：该书源【全站】启用了 \"人机验证\"，因此使用过程中（搜索、换书源、更新目录、加载新章节等）可能会出现人机验证界面，通过后一段时间内不会再验证，如果不喜欢可以禁用该书源。\n————\n提示：如果你遇到了 人机验证 无限循环 或提示报错的情况，则代表是 WebView 方面有问题，请按照下方步骤简单排查：\n - 如果该书源网站你在手机浏览器上也是无限循环人机验证，那么说明是你系统的 WebView 版本太低了，建议升级到最少 11x 版本。\n - 如果该书源网站你在手机浏览器能通过人机验证，那么说明是你手机系统 WebView 内核版本与当前书源所用的 UA 中的 WebView 版本信息相差过大，请将下方的【请求头】规则中 `Chrome/115.0.1369.112` 的 115 这个大版本号修改为你手机系统的 WebView 内核版本（比如你是 96.0.x.x 那就将 115 改成 96，后面的小版本号不影响）。\n【搜索】/book/bookclass.html?k=关键字。该站搜索结果只有一页，多加 &page= 会直接 404，故 searchUrl 不带 page。\n【发现】全部作品 /book/bookclass.html?page=N；分类 /book/bookclass.html?c=1~8&page=N（1玄幻奇幻 2武侠仙侠 3都市言情 4历史军事 5科幻灵异 6网游竞技 7女生频道 8次元同人）。每页 20 本，超出末页返回 404，阅读会自动停止。\n        另有排行榜 /book/book_ranking.html?type=0~3（0人气 1新书 2更新 3评论），固定 30 本且 page 参数无效，放进发现页会重复加载同一页，故未加入；需要时可在浏览器里直接看。\n【列表】统一用属性包含选择器（article[class*=Card]、p[class*=Author]、a[class*=Cat]…），搜索/分类是 classBookCard*，排行是 rankCard*，前缀随便改也能命中。\n【目录】每页 100 章，nextTocUrl 由 #indexPager 的 data-page / data-page-size / data-total 算出后续页，不依赖页码链接样式。\n【正文】站点章节页是空壳，正文由接口 GET /book/queryReadPage?bookId=<书ID>&bookIndexId=<章节ID> 返回，两个 ID 从章节链接 /book/书ID/章节ID.html 解析，data.content 即纯文本正文。接口需要站点下发的 anti-bot token：先用 java.get 取一次章节页（Accept 必须含 text/html，否则不下发），从响应 cookie novel_browser_token 拿到 token，再把它同时放进 X-Browser-Token 头和 Cookie 头，并带上 X-Requested-With: XMLHttpRequest 与同站 Referer，缺任一项都会 400/403；章节页若被人机验证拦截会先走验证再取 token。\n规则基于 2026-12-10 线上页面校准。",
     "bookSourceGroup": "免费",
     "bookSourceName": "书海阁",
     "bookSourceType": 0,
@@ -190,7 +190,7 @@
     "enabledCookieJar": false,
     "enabledExplore": true,
     "exploreUrl": "全部作品::/book/bookclass.html?page={{page}}\n玄幻奇幻::/book/bookclass.html?c=1&page={{page}}\n武侠仙侠::/book/bookclass.html?c=2&page={{page}}\n都市言情::/book/bookclass.html?c=3&page={{page}}\n历史军事::/book/bookclass.html?c=4&page={{page}}\n科幻灵异::/book/bookclass.html?c=5&page={{page}}\n网游竞技::/book/bookclass.html?c=6&page={{page}}\n女生频道::/book/bookclass.html?c=7&page={{page}}\n次元同人::/book/bookclass.html?c=8&page={{page}}",
-    "header": "{\"User-Agent\": \"Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36\", \"Referer\": \"https://book.washai.net/\"}",
+    "header": "{\"User-Agent\": \"Mozilla/5.0 (Linux; Android 12; Nexus 5X Build/NRD90M; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/115.0.1369.112 Mobile Safari/537.36\", \"Referer\": \"https://book.washai.net/\"}",
     "ruleBookInfo": {
       "name": "id.bookName@text",
       "author": "id.bookAuthor@text",
@@ -199,13 +199,14 @@
       "wordCount": "id.bookWordCount@text",
       "lastChapter": "id.lastIndexLink@text",
       "intro": "<js>\nvar h = String(result);\nvar re = /<script[^>]*ld\\+json[^>]*>([\\s\\S]*?)<\\/script>/gi, m;\nvar blocks = [], out = \"\";\nwhile ((m = re.exec(h)) != null) { blocks.push(m[1]); }\nfor (var i = 0; i < blocks.length; i++) {\n  if (out != \"\") { break; }\n  var arr = [];\n  try {\n    var o = JSON.parse(blocks[i]);\n    if (o[\"@graph\"] != null) { arr = o[\"@graph\"]; }\n    else if (Object.prototype.toString.call(o) == \"[object Array]\") { arr = o; }\n    else { arr = [o]; }\n  } catch (err) { arr = []; }\n  for (var j = 0; j < arr.length; j++) {\n    var e = arr[j];\n    if (e != null) {\n      if (e[\"@type\"] == \"Book\") {\n        if (e.description != null) {\n          out = String(e.description).replace(/^\\s+|\\s+$/g, \"\");\n          break;\n        }\n      }\n    }\n  }\n}\nout\n</js>",
-      "tocUrl": "id.allIndexLink@href"
+      "tocUrl": "id.allIndexLink@href",
+      "init": "<js>if(result.match(/^<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment\\.\\.\\./)){java.longToast('请根据网页提示点击勾选「确认您是真人」来通过人机验证，如果无限循环请查看源注释说明。');result=java.startBrowserAwait(baseUrl,'人机验证').body();};result;</js>"
     },
     "ruleContent": {
-      "content": "<js>\nvar u = String(baseUrl);\nvar m = u.match(/\\/book\\/(\\d+)\\/(\\d+)\\.html/);\nvar t = String(java.get(u, {'Accept': 'text/html'}).cookies().get('novel_browser_token'));\nvar r = java.get(String('https://book.washai.net/book/queryReadPage?bookId=' + m[1] + '&bookIndexId=' + m[2]),\n  {'Accept': '*/*', 'X-Browser-Token': t, 'Cookie': String('novel_browser_token=' + t), 'X-Requested-With': 'XMLHttpRequest', 'Referer': u});\nvar d = JSON.parse(r.body()).data || {};\nString(d.content || '')\n</js>"
+      "content": "<js>\nvar host = 'https://book.washai.net';\nvar ua = 'Mozilla/5.0 (Linux; Android 12; Nexus 5X Build/NRD90M; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/115.0.1369.112 Mobile Safari/537.36';\nvar u = String(baseUrl);\nvar m = u.match(/\\/book\\/(\\d+)\\/(\\d+)\\.html/);\nif (m == null) { throw new Error('章节链接格式不匹配：' + u); }\nvar isCf = function (s) { return /^<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment\\.\\.\\./.test(String(s)); };\nvar verify = function (url) {\n  java.longToast('请根据网页提示点击勾选「确认您是真人」来通过人机验证，如果无限循环请查看源注释说明。');\n  java.startBrowserAwait(url, '人机验证');\n};\nif (isCf(result)) { verify(baseUrl); }\nvar cleanCk = function (s) { return String(s).replace(/(^|;\\s*)novel_browser_token=[^;]*/g, ''); };\nvar ck = cleanCk(java.getCookie(host));\nvar hp = {'Accept': 'text/html', 'User-Agent': ua, 'Referer': host + '/'};\nif (ck.length > 0) { hp['Cookie'] = ck; }\nvar p = null;\ntry { p = java.get(u, hp); } catch (e) { p = null; }\nif (p == null || isCf(p.body())) {\n  verify(u);\n  ck = cleanCk(java.getCookie(host));\n  if (ck.length > 0) { hp['Cookie'] = ck; }\n  p = java.get(u, hp);\n}\nvar tk = p.cookies().get('novel_browser_token');\nvar t = (tk == null ? '' : String(tk));\nvar api = host + '/book/queryReadPage?bookId=' + m[1] + '&bookIndexId=' + m[2];\nvar ha = {'Accept': '*/*', 'User-Agent': ua, 'X-Browser-Token': t, 'Cookie': 'novel_browser_token=' + t, 'X-Requested-With': 'XMLHttpRequest', 'Referer': u};\nif (ck.length > 0) { ha['Cookie'] = ha['Cookie'] + '; ' + ck; }\nvar d = {};\nfor (var i = 0; i < 2; i++) {\n  var r = null;\n  try { r = java.get(api, ha); } catch (e2) { r = null; }\n  if (r != null && r.statusCode() == 200 && !isCf(r.body())) {\n    try { d = JSON.parse(r.body()).data || {}; } catch (e3) { d = {}; }\n  }\n  if (d.content) { break; }\n  if (i == 0) {\n    verify(u);\n    ck = cleanCk(java.getCookie(host));\n    p = java.get(u, hp);\n    tk = p.cookies().get('novel_browser_token');\n    t = (tk == null ? '' : String(tk));\n    ha['X-Browser-Token'] = t;\n    ha['Cookie'] = 'novel_browser_token=' + t + (ck.length > 0 ? '; ' + ck : '');\n  }\n}\nif (!d.content) { java.longToast('正文获取失败：人机验证未通过或接口未返回内容，请重试。'); }\nString(d.content || '')\n</js>"
     },
     "ruleExplore": {
-      "bookList": "@css:article[class*=Card]",
+      "bookList": "<js>if(result.match(/^<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment\\.\\.\\./)){java.longToast('请根据网页提示点击勾选「确认您是真人」来通过人机验证，如果无限循环请查看源注释说明。');result=java.startBrowserAwait(baseUrl,'人机验证').body();};result;</js>@css:article[class*=Card]",
       "name": "@css:h3 a@text",
       "bookUrl": "@css:h3 a@href",
       "coverUrl": "@css:img@src",
@@ -216,7 +217,7 @@
       "intro": "@css:p[class*=Desc]@text"
     },
     "ruleSearch": {
-      "bookList": "@css:article[class*=Card]",
+      "bookList": "<js>if(result.match(/^<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment\\.\\.\\./)){java.longToast('请根据网页提示点击勾选「确认您是真人」来通过人机验证，如果无限循环请查看源注释说明。');result=java.startBrowserAwait(baseUrl,'人机验证').body();};result;</js>@css:article[class*=Card]",
       "name": "@css:h3 a@text",
       "bookUrl": "@css:h3 a@href",
       "coverUrl": "@css:img@src",
@@ -228,12 +229,12 @@
       "checkKeyWord": "斗破苍穹"
     },
     "ruleToc": {
-      "chapterList": "@css:#bookIndexList li a",
+      "chapterList": "<js>if(result.match(/^<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment\\.\\.\\./)){java.longToast('请根据网页提示点击勾选「确认您是真人」来通过人机验证，如果无限循环请查看源注释说明。');result=java.startBrowserAwait(baseUrl,'人机验证').body();};result;</js>@css:#bookIndexList li a",
       "chapterName": "text##\\s*\\[(免费|VIP|付费|已购)\\]\\s*$",
       "chapterUrl": "href",
-      "nextTocUrl": "<js>\nvar h = String(result), out = \"\";\nvar m = h.match(/id=[\"']indexPager[\"']([^>]*)>/);\nif (m != null) {\n  var a = m[1];\n  var pick = function (n) {\n    var x = a.match(new RegExp(\"data-\" + n + \"=[\\\"']([^\\\"']*)[\\\"']\"));\n    if (x == null) { return \"\"; }\n    return x[1];\n  };\n  var bid = pick(\"book-id\");\n  var cur = parseInt(pick(\"page\"), 10);\n  var sz = parseInt(pick(\"page-size\"), 10);\n  var tot = parseInt(pick(\"total\"), 10);\n  if (isNaN(cur)) { cur = 1; }\n  if (cur < 1) { cur = 1; }\n  if (isNaN(sz)) { sz = 100; }\n  if (sz < 1) { sz = 100; }\n  if (isNaN(tot)) { tot = 0; }\n  var hm = String(baseUrl).match(/^https?:\\/\\/[^\\/]+/);\n  var host = \"https://book.washai.net\";\n  if (hm != null) { host = hm[0]; }\n  var urls = [];\n  if (bid.length > 0) {\n    var pages = Math.ceil(tot / sz);\n    for (var i = cur + 1; i <= pages; i++) {\n      urls.push(host + \"/book/indexList/\" + bid + \"/\" + i + \".html\");\n    }\n  }\n  out = urls.join(\"\\n\");\n}\nout\n</js>"
+      "nextTocUrl": "<js>\nvar isCf = function (s) { return /^<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment\\.\\.\\./.test(String(s)); };\nvar h = String(result);\nif (isCf(h)) {\n  java.longToast('请根据网页提示点击勾选「确认您是真人」来通过人机验证，如果无限循环请查看源注释说明。');\n  h = String(java.startBrowserAwait(baseUrl, '人机验证').body());\n}\nvar out = \"\";\nvar m = h.match(/id=[\"']indexPager[\"']([^>]*)>/);\nif (m != null) {\n  var a = m[1];\n  var pick = function (n) {\n    var x = a.match(new RegExp(\"data-\" + n + \"=[\\\"']([^\\\"']*)[\\\"']\"));\n    if (x == null) { return \"\"; }\n    return x[1];\n  };\n  var bid = pick(\"book-id\");\n  var cur = parseInt(pick(\"page\"), 10);\n  var sz = parseInt(pick(\"page-size\"), 10);\n  var tot = parseInt(pick(\"total\"), 10);\n  if (isNaN(cur)) { cur = 1; }\n  if (cur < 1) { cur = 1; }\n  if (isNaN(sz)) { sz = 100; }\n  if (sz < 1) { sz = 100; }\n  if (isNaN(tot)) { tot = 0; }\n  var hm = String(baseUrl).match(/^https?:\\/\\/[^\\/]+/);\n  var host = \"https://book.washai.net\";\n  if (hm != null) { host = hm[0]; }\n  var urls = [];\n  if (bid.length > 0) {\n    var pages = Math.ceil(tot / sz);\n    for (var i = cur + 1; i <= pages; i++) {\n      urls.push(host + \"/book/indexList/\" + bid + \"/\" + i + \".html\");\n    }\n  }\n  out = urls.join(\"\\n\");\n}\nout\n</js>"
     },
-    "searchUrl": "/book/bookclass.html?k={{key}}",
+    "searchUrl": "<js>if(String(java.ajax(baseUrl)).match(/^<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment\\.\\.\\./)){java.longToast('请根据网页提示点击勾选「确认您是真人」来通过人机验证，如果无限循环请查看源注释说明。');java.startBrowserAwait(baseUrl,'人机验证');};</js>/book/bookclass.html?k={{key}}",
     "weight": 50,
     "concurrentRate": "500"
   }
